@@ -47,7 +47,7 @@ end
 
 3. Add the swagger-ui documentation assets to your `config/assets.rb` file - [link](https://github.com/sethherr/grape-doorkeeper/blob/master/config/initializers/assets.rb#L11)
 
-4. Add this to your [config/routes.rb](https://github.com/sethherr/grape-doorkeeper/blob/master/config/routes.rb):
+4. Add this to your routes:
 
 ```ruby 
 use_doorkeeper # doorkeeper
@@ -66,7 +66,7 @@ end
 
 Copy [app/controllers/api](https://github.com/sethherr/grape-doorkeeper/tree/master/app/controllers/api) into your app.
 
-This mounts grape in the way discussed by Monterail in [introduction to building APIs with Grape](http://codetunes.com/2014/introduction-to-building-apis-with-grape/) (and [part 2](http://codetunes.com/2014/grape-part-II/) of the series which discusses setting up logging). It's a good way of doing it.
+This mounts grape in the way recommended by Monterail in [Introduction to building APIs with Grape](http://codetunes.com/2014/introduction-to-building-apis-with-grape/)  (and [part 2](http://codetunes.com/2014/grape-part-II/) of the series which discusses setting up logging). It's a good way of doing it.
 
 ### swagger-ui
 
@@ -89,14 +89,16 @@ Copy -
 
 [dot-env](https://github.com/bkeepers/dotenv) for configuration, because it's awesome.
 
-#### specs:
+### specs:
 
 Move the `controllers/api` folder to your project for the current user specs and the swagger spec.
 
 Move the `controller/documentation_controller_spec.rb` for the documentation controller.
 
+Add convenience methods for generating a working doorkeeper app, for integration testing of the API - [spec/spec_helper.rb](https://github.com/sethherr/grape-doorkeeper/blob/master/spec/spec_helper.rb#L38-L48)
 
-#### serializers
+
+### serializers
 
 If you want to use active model serializers (sample serializer in [app/serializers/item_serializer.rb](https://github.com/sethherr/grape-doorkeeper/tree/master/app/serializers/item_serializer.rb)), you need to add these two gems to the gemfile:
 
@@ -105,4 +107,4 @@ gem 'active_model_serializers'
 gem 'grape-active_model_serializers'
 ```
 
-And then add `require 'grape-active_model_serializers'` to the top of your `config.ru` file [link](https://github.com/sethherr/grape-doorkeeper/blob/master/config.ru#L1).
+And then add `require 'grape-active_model_serializers'` to the top of your `config.ru` file.
