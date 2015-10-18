@@ -1,1 +1,1 @@
-Welcome to the grape-doorkeeper wiki!
+Check out [Adding to an existing application](https://github.com/sethherr/grape-doorkeeper/wiki/Adding-to-an-existing-application), the only page on this wiki.
